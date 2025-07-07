@@ -1,0 +1,16 @@
+*.pyc
+*.pyo
+*.swp
+*.swo
+__pycache__/
+.env
+.env.*
+*.log
+node_modules/
+*.sqlite3
+*.db
+.DS_Store
+*.zip
+*.tar.gz
+*.egg-info
+tags
