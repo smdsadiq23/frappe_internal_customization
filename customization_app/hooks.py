@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Employee" : "public/employee/employee_custom.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -246,7 +246,11 @@ app_license = "mit"
 
 doc_events = {
     "Employee": {
+        # "onload": "customization_app.customization_app.doctype.employee.employee.onload",
         "before_naming": "customization_app.utils.before_naming_employee"
-    }
+    },
+    "Task": {
+        "on_update": "customization_app.customization_app.custom_hooks.task_on_update"
+    }    
 }
 
