@@ -247,7 +247,8 @@ doctype_js = {"Employee" : "public/employee/employee_custom.js"}
 doc_events = {
     "Employee": {
         # "onload": "customization_app.customization_app.doctype.employee.employee.onload",
-        "before_naming": "customization_app.utils.before_naming_employee"
+        "before_naming": "customization_app.utils.before_naming_employee",
+        "on_update": "customization_app.utils.on_employee_update"
     },
     "Task": {
         "on_update": "customization_app.customization_app.custom_hooks.task_on_update"
