@@ -16,4 +16,4 @@ def on_employee_update(doc, method):
 
 def before_naming_employee(doc, method):
     if doc.country_code:
-        doc.country_code = doc.country_code.upper()    
+        doc.country_code = doc.country_code.upper()

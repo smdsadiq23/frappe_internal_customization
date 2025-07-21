@@ -252,6 +252,9 @@ doc_events = {
     },
     "Task": {
         "on_update": "customization_app.customization_app.custom_hooks.task_on_update"
-    }    
+    },
+    "Job Offer": {
+        "after_insert": "customization_app.customization_app.custom_hooks.send_offer_letter_email",
+    }
 }
 

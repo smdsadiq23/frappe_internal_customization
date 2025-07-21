@@ -103,3 +103,48 @@ def send_assignment_notification(doc):
         except Exception as e:
             frappe.log_error(f"❌ Failed to send email to {recipient}. Error: {str(e)}", "Task Update Notification")
  
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def send_offer_letter_email(doc, method=None):
+    # 1. Resolve the attachment (unchanged)
+    file_url = doc.custom_offer_letter
+    if not file_url:
+        return
+    file_doc = frappe.get_doc("File", {"file_url": file_url})
+    attachment = {
+        "fname": file_doc.file_name,
+        "fcontent": file_doc.get_content()
+    }
+
+    # 2. Get the applicant’s e-mail from Job Applicant
+    applicant_email = None
+    if doc.job_applicant:
+        applicant_email = frappe.db.get_value(
+            "Job Applicant",
+            doc.job_applicant,             # name of the linked record
+            "email_id"                     # field to fetch
+        )
+
+    if not applicant_email:
+        frappe.log_error(
+            title="Job Offer hook: no email",
+            message=f"Could not find email_id for Job Applicant {doc.job_applicant}"
+        )
+        return
+
+    # 3. Send the mail
+    frappe.sendmail(
+        recipients=[applicant_email],       # ← now comes from Job Applicant
+        subject=f"Job Offer – {doc.name}",
+        message=f"""
+            <p>Dear {doc.applicant_name},</p>
+            <p>I hope this message finds you well.</p>
+            <p>We are pleased to share the official Offer Letter for the position of {doc.designation} at {doc.company}. Please find the attached document for your review, which outlines the terms of your employment including role details, compensation, and other relevant information.</p>
+            <p>Kindly take the time to go through the offer, and feel free to reach out if you have any questions or need further clarification.</p>
+            <p>We’re excited about the possibility of you joining our team and look forward to your response.</p>
+        """,
+        attachments=[attachment],
+        reference_doctype=doc.doctype,
+        reference_name=doc.name,
+        add_unsubscribe_link=False
+    )
