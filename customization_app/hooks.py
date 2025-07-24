@@ -237,7 +237,7 @@ doctype_js = {"Employee" : "public/employee/employee_custom.js"}
 
 # Automatically update python controller files with type annotations for this app.
 # export_python_type_annotations = True
-
+    
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
@@ -257,4 +257,3 @@ doc_events = {
         "after_insert": "customization_app.customization_app.custom_hooks.send_offer_letter_email",
     }
 }
-
