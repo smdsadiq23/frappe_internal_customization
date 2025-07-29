@@ -4,6 +4,9 @@ app_publisher = "CognitionX Logic"
 app_description = "Standard doctypes customization app"
 app_email = "sathish@cognitionx.tech"
 app_license = "mit"
+# app_include_css = "/assets/customization_app/css/customStyle.css"
+# app_include_js = "/assets/customization_app/js/theme_toggle.js"
+
 
 # Apps
 # ------------------
@@ -257,3 +260,7 @@ doc_events = {
         "after_insert": "customization_app.customization_app.custom_hooks.send_offer_letter_email",
     }
 }
+
+# website_route_rules = [
+#     {"from_route": "/company-policies", "to_doctype": "Web Page", "to_name": "Company Policies"}
+# ]
