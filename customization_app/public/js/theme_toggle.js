@@ -5,7 +5,7 @@ function loadTheme(theme) {
     const link = document.createElement("link");
     link.id = "theme-css";
     link.rel = "stylesheet";
-    link.href = `/assets/boutique_mgr/css/${theme}.css`;
+    link.href = `/assets/customization_app/css/${theme}.css`;
     document.head.appendChild(link);
 }
 
