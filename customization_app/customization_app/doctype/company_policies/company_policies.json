@@ -2,12 +2,17 @@
  "actions": [],
  "allow_rename": 1,
  "creation": "2025-07-30 12:58:48.462388",
+ "default_view": "List",
  "doctype": "DocType",
- "document_type": "Setup",
  "engine": "InnoDB",
  "field_order": [
   "policy_name",
-  "file"
+  "file",
+  "lft",
+  "rgt",
+  "is_group",
+  "old_parent",
+  "parent_company_policies"
  ],
  "fields": [
   {
@@ -21,14 +26,50 @@
    "fieldtype": "Attach",
    "in_list_view": 1,
    "label": "File"
+  },
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "label": "Old Parent",
+   "options": "Company Policies"
+  },
+  {
+   "fieldname": "parent_company_policies",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Company Policies",
+   "options": "Company Policies"
   }
  ],
  "grid_page_length": 50,
  "links": [],
- "modified": "2025-07-30 14:58:16.586203",
+ "modified": "2025-07-30 19:36:21.995031",
  "modified_by": "Administrator",
  "module": "Customization App",
  "name": "Company Policies",
+ "nsm_parent_field": "parent_company_policies",
  "owner": "Administrator",
  "permissions": [
   {
