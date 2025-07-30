@@ -11,7 +11,8 @@
   "agency_address",
   "contact_person",
   "contact_number",
-  "email_address"
+  "email_address",
+  "status"
  ],
  "fields": [
   {
@@ -54,12 +55,20 @@
    "label": "Email Address",
    "options": "Email",
    "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nInactive",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-07-30 20:41:56.909298",
+ "modified": "2025-07-30 20:48:38.940352",
  "modified_by": "Administrator",
  "module": "Customization App",
  "name": "BGV Agency List",
