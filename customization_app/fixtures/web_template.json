@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Web Template",
+  "fields": [],
+  "modified": "2025-08-25 11:11:25.839970",
+  "module": "Customization App",
+  "name": "CognitionX Footer Template",
+  "standard": 0,
+  "template": "<style>\n/* Make footer stick to bottom */\n.footer {\n    position: relative;\n    margin-top: auto; /* Pushes it to bottom */\n    padding: 0.5rem 0; /* Very tight vertical padding */\n    background-color: #f8f9fa;\n    border-top: 1px solid #e9ecef;\n}\n\n.footer .container {\n    padding: 0.25rem 0;\n    text-align: center;\n    max-width: 100%;\n    margin: 0 auto;\n}\n\n.footer p {\n    margin: 0;\n    font-size: 0.8em;\n    color: #666;\n    line-height: 1.2;\n}\n</style>\n\n<div class=\"footer\">\n    <div class=\"container\">\n        <p>{{ frappe.db.get_value(\"Website Settings\", None, \"copyright\") or \"© 2025 All Rights Reserved\" }}</p>\n    </div>\n</div>",
+  "type": "Footer"
+ }
+]

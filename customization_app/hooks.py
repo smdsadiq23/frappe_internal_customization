@@ -264,6 +264,17 @@ doc_events = {
     }
 }
 
+
+
 # website_route_rules = [
 #     {"from_route": "/company-policies", "to_doctype": "Web Page", "to_name": "Company Policies"}
+# ]
+
+# fixtures = [
+#     {
+#         "doctype": "Web Template",
+#         "filters": [
+#             ["name", "in", ["CognitionX Footer Template"]]
+#         ]
+#     }
 # ]
