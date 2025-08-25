@@ -377,3 +377,19 @@ span.section-title {
     background-color: var(--popover-bg);
     box-shadow: var(--box-shadow-db);
 }
+
+/* Replace default loader with custom one */
+.loading-img,
+.modal-loading img,
+.page-card-container .text-muted img {
+    content: url('/assets/customization_app/images/frappe-loader.gif') !important;
+    width: 40px !important;
+    height: 40px !important;
+    background: transparent !important;
+    opacity: 1 !important;
+}
+
+/* Ensure no background image interferes */
+.loading-img {
+    background-image: none !important;
+}

@@ -11,6 +11,11 @@ app_include_js = "/assets/customization_app/js/theme_toggle.js"
 # Apps
 # ------------------
 
+website_context = {
+    "splash_image": "/assets/erpnext_trackerx_customization/images/frappe-loader.gif"
+}
+
+
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
